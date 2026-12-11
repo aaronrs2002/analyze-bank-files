@@ -216,141 +216,140 @@
               </ul>
 
             </div>
-            <!-- <div class="col-md-4">
+            <div class="col-md-4 hide">
               <h3>List B</h3>
               <ul class="list-group" id="dataB">
 
-                <!- {dataB.length > 0 ? dataB.map((item, i) => {
+                <!-- {dataB.length > 0 ? dataB.map((item, i) => {
                     return (<button key={i} type="button" onClick={() => seperateData(item.itemName, item.amount, "B")} class="list-group-item list-group-item-action">{item.itemName + " : $" + item.amount}</button>)
-                }) : null}->
+                }) : null}-->
 
               </ul>
               <ul class="list-unstyled">
                 <li>Total: $<span id="bTotal"></span></li>
 
-              </ul
+              </ul>
 
-            </div>-->
+            </div>
             <div class="col-md-6">
               <div id="chart" data-chart="donut"></div>
             </div>
+
+
+
+
+            <div class="col-md-12 py-2">
+              <hr />
+              <h5>Download your "categories and keyword matches"</h5>
+
+
+              <ul class="list-unstyled">
+                <li>
+
+                  <button class="btn w-100 btn-info" onClick="downloadAutoCatData()">Download your auto categery
+                    data</button>
+                </li>
+              </ul>
+            </div>
+
+
+            <div class="col-md-12 py-2">
+              <div class="d-grid gap-2">
+
+                <h5>Upload your "categories and keyword matches"</h5>
+
+                <label class="custom-file-upload btn btn-light">
+                  <input type="file" name="importFileCAT" accept=".json"
+                    onChange="javascript:handleOnChangeCAT(event)" />
+                  <i class="fa fa-cloud-upload"></i> Select a "Auto categorizing words and phrases" file for upload.
+                </label>
+
+              </div>
+            </div>
+
+
+            <div class="col-md-12">
+              <div class="d-grid gap-2  py-2">
+                <button id="fileUpload" class="btn btn-danger hide"
+                  onClick="javascript:handleOnSubmitCAT(event, 'json','default')"><i class="fas fa-file-upload"></i>
+                  Upload New Key Word Data</button>
+              </div>
+              <div class="d-grid gap-2  py-2">
+                <button id="fileMerge" class="btn btn-warning hide"
+                  onClick="javascript:handleOnSubmitCAT(event, 'json','merge')"><i class="fas fa-file-upload"></i>
+                  Merge with current data</button>
+              </div>
+            </div>
+            <div class="col-md-12">
+              <div class="alert alert-light" role="alert"><i>This application runs off local storage in your
+                  browser.
+                  Remember to "download" your "auto organizing key word and phrases" data before you clear your browser
+                  cache.</i></div>
+
+            </div>
           </div>
 
 
-
-
-
           <div class="col-md-12 py-2">
-            <hr />
-            <h5>Download your "categories and keyword matches"</h5>
 
-
-            <ul class="list-unstyled">
-              <li>
-
-                <button class="btn w-100 btn-info" onClick="downloadAutoCatData()">Download your auto categery
-                  data</button>
-              </li>
-            </ul>
-          </div>
-
-
-          <div class="col-md-12 py-2">
             <div class="d-grid gap-2">
-
-              <h5>Upload your "categories and keyword matches"</h5>
-
-              <label class="custom-file-upload btn btn-light">
-                <input type="file" name="importFileCAT" accept=".json" onChange="javascript:handleOnChangeCAT(event)" />
-                <i class="fa fa-cloud-upload"></i> Select a "Auto categorizing words and phrases" file for upload.
-              </label>
-
+              <button class="btn btn-info" onClick="javascript:toggle('rules')" type="button" data-toggle="default">View
+                Instructions</button>
+              <button class="btn btn-info hide" onClick="javascript:toggle('default')" type="button"
+                data-toggle="rules">Hide
+                Instructions</button>
             </div>
-          </div>
+
+            <div class="card hide" data-toggle="rules">
+              <div class="card-body">
+                <div class="row">
+
+                  <div class="col-md-6">
+                    <h5 class="card-title">Read CSV/ASCII bank files with this free JavaScript web application</h5>
+                    <p>Upload files to your browser's local storage for you to analyze. No APIs just a static JavaScript
+                      banking
+                      tool.</p>
+                    <label>Steps:</label>
+                    <ol class="list-numbered">
+                      <li>Click the "Choose File" button to browse your files</li>
+                      <li>Select your .csv file</li>
+                      <li>Click "IMPORT CSV"</li>
+                      <li>Ensure the year and month selection, at the top, are correct</li>
+                      <li>Select "Expenses" or "Income" to see your data</li>
+                    </ol>
+                    <p>Open source code:<br><a href="https://github.com/aaronrs2002/analyze-bank-files"
+                        target="_blank">https://github.com/aaronrs2002/analyze-bank-files</a></p>
+                    <p>ASCII delimited (a.k.a. comma delimited) is a much used exchange file format that is used and
+                      recognized
+                      by
+                      many database programs. An ASCII delimited file is a text file with the extension . csv. All
+                      fields of
+                      a
+                      record are on one line, separated typically by commas*.</p>
+                    <p>This is an open source free calculator</p>
+                  </div>
+
+                  <div class="col-md-6">
 
 
-          <div class="col-md-12">
-            <div class="d-grid gap-2  py-2">
-              <button id="fileUpload" class="btn btn-danger hide"
-                onClick="javascript:handleOnSubmitCAT(event, 'json','default')"><i class="fas fa-file-upload"></i>
-                Upload New Key Word Data</button>
-            </div>
-            <div class="d-grid gap-2  py-2">
-              <button id="fileMerge" class="btn btn-warning hide"
-                onClick="javascript:handleOnSubmitCAT(event, 'json','merge')"><i class="fas fa-file-upload"></i>
-                Merge with current data</button>
-            </div>
-          </div>
-          <div class="col-md-12">
-            <div class="alert alert-light" role="alert"><i>This application runs off local storage in your
-                browser.
-                Remember to "download" your "auto organizing key word and phrases" data before you clear your browser
-                cache.</i></div>
-
-          </div>
-        </div>
-
-
-        <div class="col-md-12 py-2">
-
-          <div class="d-grid gap-2">
-            <button class="btn btn-info" onClick="javascript:toggle('rules')" type="button" data-toggle="default">View
-              Instructions</button>
-            <button class="btn btn-info hide" onClick="javascript:toggle('default')" type="button"
-              data-toggle="rules">Hide
-              Instructions</button>
-          </div>
-
-          <div class="card hide" data-toggle="rules">
-            <div class="card-body">
-              <div class="row">
-
-                <div class="col-md-6">
-                  <h5 class="card-title">Read CSV/ASCII bank files with this free JavaScript web application</h5>
-                  <p>Upload files to your browser's local storage for you to analyze. No APIs just a static JavaScript
-                    banking
-                    tool.</p>
-                  <label>Steps:</label>
-                  <ol class="list-numbered">
-                    <li>Click the "Choose File" button to browse your files</li>
-                    <li>Select your .csv file</li>
-                    <li>Click "IMPORT CSV"</li>
-                    <li>Ensure the year and month selection, at the top, are correct</li>
-                    <li>Select "Expenses" or "Income" to see your data</li>
-                  </ol>
-                  <p>Open source code:<br><a href="https://github.com/aaronrs2002/analyze-bank-files"
-                      target="_blank">https://github.com/aaronrs2002/analyze-bank-files</a></p>
-                  <p>ASCII delimited (a.k.a. comma delimited) is a much used exchange file format that is used and
-                    recognized
-                    by
-                    many database programs. An ASCII delimited file is a text file with the extension . csv. All
-                    fields of
-                    a
-                    record are on one line, separated typically by commas*.</p>
-                  <p>This is an open source free calculator</p>
+                    <p>Instructions and code walk through:</p><!--https://youtu.be/mKHnHfvcNGU-->
+                    <iframe width="90%" height="315" src="https://www.youtube.com/embed/mKHnHfvcNGU"
+                      title="YouTube video player" frameborder="0"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                  </div>
                 </div>
 
-                <div class="col-md-6">
-
-
-                  <p>Instructions and code walk through:</p><!--https://youtu.be/mKHnHfvcNGU-->
-                  <iframe width="90%" height="315" src="https://www.youtube.com/embed/mKHnHfvcNGU"
-                    title="YouTube video player" frameborder="0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                </div>
               </div>
 
+
             </div>
 
 
           </div>
-
-
         </div>
       </div>
     </div>
-  </div>
   </div>
 
   <div class="hide alert fadeInUp" role="alert" id="globalAlert"></div>

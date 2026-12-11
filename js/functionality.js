@@ -134,9 +134,12 @@ const clearData = () => {
 }
 
 const prepForNewData = () => {
-    const idList = ["dataA", "dataB", "aTotal", "initialAmount", "bTotal"];
+    const idList = ["dataA", /*"dataB",*/ "aTotal", "initialAmount", "bTotal"];
     for (let i = 0; i < idList.length; i++) {
-        document.getElementById(idList[i]).innerHTML = "";
+        if (idList[i] !== "dataB") {
+            document.getElementById(idList[i]).innerHTML = "";
+        }
+
     }
     dataA = [], dataATotal = 0, dataB = [], dataBTotal = 0, initialAmount = 0, aTotal = 0, bTotal = 0, amounts = [];
 }
